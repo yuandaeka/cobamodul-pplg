@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPLG OS - Career & Branding Digital Hub</title>
+    
+    <!-- Tailwind CSS for robust modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plus Jakarta Sans Font for high readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for interactive mobile-styled UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brandOrange: '#FF9F00',
+                        brandOrangeEnd: '#FFC72C',
+                        brandPurple: '#623CEA',
+                        brandPurpleEnd: '#4A00E0',
+                        brandCyan: '#00F2FE',
+                        brandCyanEnd: '#4FACFE',
+                        brandRed: '#FF4B2B',
+                        brandRedEnd: '#FF416C'
+                    },
+                    backgroundImage: {
+                        'gradient-sunny': 'linear-gradient(135deg, #FF9F00 0%, #FFC72C 100%)',
+                        'gradient-lavender': 'linear-gradient(135deg, #623CEA 0%, #4A00E0 100%)',
+                        'gradient-cyan': 'linear-gradient(135deg, #00F2FE 0%, #4FACFE 100%)',
+                        'gradient-strawberry': 'linear-gradient(135deg, #FF4B2B 0%, #FF416C 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 10% 20%, rgba(98, 60, 234, 0.15) 0%, rgba(0, 242, 254, 0.1) 90%), #0f1115;
+            overflow-x: hidden;
+        }
+
+        /* Premium Rounded Glassmorphism Specs */
+        .glass-os {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-os-dark {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+        }
+
+        /* Smooth Hide scrollbar browsers */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Ambient Glowing blobs in desktop mockup viewport */
+        .glow-circle {
+            filter: blur(90px);
+            opacity: 0.35;
+            animation: breathe 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1) translate(0px, 0px); }
+            100% { transform: scale(1.15) translate(30px, -20px); }
+        }
+
+        /* App launch scale spring animation classes */
+        .app-window {
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 40px;
+        }
+
+        @media (max-width: 767px) {
+            .app-window {
+                border-radius: 0px;
+            }
+        }
+
+        .app-icon-scale {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .app-icon-scale:active {
+            transform: scale(0.85);
+        }
+
+        /* Progress ring calculation transition helper */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen flex items-center justify-center relative p-0 md:p-6 overflow-hidden select-none">
+
+    <!-- Ambient backdrops (Visible on desktop viewports) -->
+    <div class="hidden md:block absolute w-[450px] h-[450px] rounded-full bg-[#00F2FE] top-10 left-[10%] glow-circle pointer-events-none"></div>
+    <div class="hidden md:block absolute w-[500px] h-[500px] rounded-full bg-[#623CEA] bottom-10 right-[10%] glow-circle pointer-events-none"></div>
+
+    <!-- The centralized mobile container with premium rounded shape -->
+    <div id="phone-container" class="w-full h-full md:w-[420px] md:h-[860px] md:max-h-[92%] md:rounded-[52px] md:border-[14px] md:border-slate-800 bg-[#0f172a] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] relative flex flex-col overflow-hidden transition-all duration-300">
+        
+        <!-- Status Bar dynamic notch layout -->
+        <div class="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-36 h-6.5 bg-slate-800 rounded-b-[18px] z-50"></div>
+
+        <!-- OS Internal Top System bar -->
+        <div class="w-full h-11 px-6 pt-3 flex justify-between items-center text-white text-xs font-semibold select-none z-50 absolute top-0 left-0">
+            <!-- Dynamic Real Time clock -->
+            <span id="system-time">12:30</span>
+            <!-- Hardware status elements representation -->
+            <div class="flex items-center gap-2">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <div class="flex items-center gap-1">
+                    <span id="system-battery-percent" class="text-[10px]">100%</span>
+                    <i class="fas fa-battery-three-quarters text-sm"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Homescreen View Canvas Layer -->
+        <div id="homescreen-view" class="w-full h-full flex flex-col justify-between pt-12 pb-8 px-6 bg-cover bg-center transition-all duration-500 relative z-10" style="background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.96) 100%), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1000');">
+            
+            <!-- Floating light elements inside the screen background -->
+            <div class="absolute w-44 h-44 bg-[#623CEA] rounded-full filter blur-[60px] opacity-35 top-[20%] left-[10%] pointer-events-none"></div>
+            <div class="absolute w-44 h-44 bg-[#00F2FE] rounded-full filter blur-[60px] opacity-25 bottom-[30%] right-[10%] pointer-events-none"></div>
+
+            <!-- Welcome student dashboard banner -->
+            <div class="w-full mt-2 z-10 animate-fade-in">
+                <div class="flex justify-between items-center mb-1">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-[#00F2FE]">PPLG Student Hub</p>
+                        <h2 class="text-xl font-extrabold text-white leading-tight">Halo, <span id="welcome-username" class="text-brandOrange">Digital Talent</span>!</h2>
+                    </div>
+                    <!-- Clickable top notification bell and system profile picture -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="showToast('Kamu berada di platform PPLG OS Edition!')" class="w-9 h-9 rounded-full bg-slate-800/80 flex items-center justify-center text-slate-300 hover:text-white border border-slate-700/50 relative">
+                            <i class="fas fa-bell text-sm"></i>
+                            <span class="absolute top-2 right-2.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+                        </button>
+                        <div onclick="openApp('app-profile')" class="w-10 h-10 rounded-full border-2 border-brandCyan overflow-hidden cursor-pointer shadow-md bg-slate-800 flex items-center justify-center text-white font-semibold">
+                            <img id="header-avatar" src="https://placehold.co/100x100/623CEA/ffffff?text=X" class="w-full h-full object-cover hidden" alt="Avatar">
+                            <span id="header-avatar-placeholder" class="text-sm">X</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Glassmorphic Today Status overview banner inside the OS -->
+                <div class="glass-os-dark rounded-2xl p-3.5 mt-3 border border-white/10 flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-sunny flex items-center justify-center text-white shadow-md">
+                            <i class="fas fa-trophy text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Modul Progress</p>
+                            <h4 class="text-xs font-semibold text-white mt-0.5"><span id="completed-quest-count">0</span> / 3 Action Quests Kelar!</h4>
+                        </div>
+                    </div>
+                    <!-- Progress bar percent tracking -->
+                    <div class="text-right">
+                        <span id="quest-progress-percentage" class="text-sm font-bold text-[#FFC72C]">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Menu Swipeable Carousel (Horizontal Slider) -->
+            <div class="w-full flex-1 flex flex-col justify-center my-auto py-4 z-10 relative overflow-hidden">
+                <div id="homescreen-swipe-container" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar w-full scroll-smooth" onscroll="syncSwipeIndicator()">
+                    
+                    <!-- PAGE 1: Core Syllabus and Career Tracks (6 Apps) -->
+                    <div class="w-full shrink-0 snap-center grid grid-cols-4 gap-y-5 gap-x-4 px-1 justify-items-center">
+                        
+                        <!-- App 1: Career Match & Skills Matrix -->
+                        <div onclick="openApp('app-career')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-gradient-cyan flex items-center justify-center text-white shadow-lg relative group-hover:shadow-[#00F2FE]/30 transition-all">
+                                <i class="fas fa-briefcase text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Career Map</span>
+                        </div>
+
+                        <!-- App 2: Startup Incubator -->
+                        <div onclick="openApp('app-startup')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-gradient-sunny flex items-center justify-center text-white shadow-lg relative group-hover:shadow-[#FFC72C]/30 transition-all">
+                                <i class="fas fa-rocket text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Techpreneur</span>
+                        </div>
+
+                        <!-- App 3: Avatar Portal & Branding -->
+                        <div onclick="openApp('app-avatar')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-gradient-lavender flex items-center justify-center text-white shadow-lg relative group-hover:shadow-[#623CEA]/30 transition-all">
+                                <i class="fas fa-user-ninja text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Build Avatar</span>
+                        </div>
+
+                        <!-- App 4: 3-Year Leveling Roadmap -->
+                        <div onclick="openApp('app-roadmap')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-gradient-strawberry flex items-center justify-center text-white shadow-lg relative group-hover:shadow-[#FF4B2B]/30 transition-all">
+                                <i class="fas fa-route text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Roadmap</span>
+                        </div>
+
+                        <!-- App 5: AI Companion & Weekly Action Quests -->
+                        <div onclick="openApp('app-ai-quests')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-slate-800/90 border border-slate-700/50 flex items-center justify-center text-brandCyan shadow-lg relative transition-all">
+                                <i class="fas fa-robot text-2.5xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">AI Hub</span>
+                        </div>
+
+                        <!-- App 6: Dynamic Interactive PDF Modul Viewer -->
+                        <div onclick="openApp('app-pdf')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-rose-600 flex items-center justify-center text-white shadow-lg relative transition-all">
+                                <i class="fas fa-file-pdf text-2.5xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Bahan Ajar</span>
+                        </div>
+
+                    </div>
+
+                    <!-- PAGE 2: Additional Interactive Games, Notes, and Widgets -->
+                    <div class="w-full shrink-0 snap-center grid grid-cols-4 gap-y-5 gap-x-4 px-1 justify-items-center">
+                        
+                        <!-- App 7: Interactive Quiz Archetype Game -->
+                        <div onclick="openApp('app-quiz')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-teal-500 flex items-center justify-center text-white shadow-lg relative transition-all">
+                                <i class="fas fa-gamepad text-2.5xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Role Quiz</span>
+                        </div>
+
+                        <!-- App 8: Notes and Ideation Drawer -->
+                        <div onclick="openApp('app-notes')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                            <div class="app-icon-scale w-[58px] h-[58px] rounded-[18px] bg-amber-500 flex items-center justify-center text-white shadow-lg relative transition-all">
+                                <i class="fas fa-note-sticky text-2.5xl"></i>
+                            </div>
+                            <span class="text-[10px] font-semibold text-slate-200 text-center tracking-wide leading-tight px-1">Ide Kas</span>
+                        </div>
+
+                        <!-- Mock Widget/Utility representation to enrich screen space -->
+                        <div class="col-span-2 w-full p-2.5 bg-white/10 border border-white/5 rounded-2xl flex flex-col justify-between h-[85px]">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[8px] font-extrabold text-[#00F2FE] uppercase tracking-widest">SMK PPLG OS</span>
+                                <i class="fas fa-cloud-sun text-amber-400 text-xs animate-pulse"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-[10px] font-bold text-white leading-none">Aktivitas Hari Ini</h5>
+                                <p class="text-[8px] text-slate-300 mt-0.5">Mari capai target kodingmu!</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Page Dots Indicators -->
+                <div class="flex justify-center items-center gap-1.5 mt-5">
+                    <span id="swipe-dot-1" class="w-2 h-2 rounded-full bg-brandCyan transition-all duration-300"></span>
+                    <span id="swipe-dot-2" class="w-1.5 h-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+                </div>
+            </div>
+
+            <!-- Floating persistent desktop-styled Dock container -->
+            <div class="w-full z-10">
+                <div class="glass-os-dark rounded-[28px] p-3 px-5 border border-white/10 flex justify-between items-center shadow-2xl relative">
+                    <!-- Home dock toggle icon -->
+                    <button onclick="closeAllApps()" class="app-icon-scale w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-all">
+                        <i class="fas fa-home text-lg"></i>
+                    </button>
+                    <!-- System Camera application trigger -->
+                    <button onclick="openApp('app-camera')" class="app-icon-scale w-12 h-12 rounded-2xl bg-gradient-cyan flex items-center justify-center text-white shadow-md shadow-brandCyan/20">
+                        <i class="fas fa-camera text-lg"></i>
+                    </button>
+                    <!-- Profile app summary panel -->
+                    <button onclick="openApp('app-profile')" class="app-icon-scale w-12 h-12 rounded-2xl bg-gradient-lavender flex items-center justify-center text-white shadow-md shadow-brandPurple/20">
+                        <i class="fas fa-id-badge text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- APP 1: CAREER & PROFESSIONAL MATRIX SCREEN -->
+        <div id="app-career" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <!-- App Header toolbar -->
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-career')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Career Map</span>
+                <button onclick="showHelp('peta-profesi')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-question text-xs"></i>
+                </button>
+            </div>
+            <!-- Scrollable Content viewport -->
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <!-- Sourced Module intro -->
+                <div class="mb-5">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-brandCyanEnd uppercase tracking-wider">Mata Pelajaran Dasar PPLG</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-2">Peta Profesi Utama Industri PPLG</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-1">Industri perangkat lunak & gim membutuhkan peran spesifik yang berkolaborasi dalam tim agensi digital.</p>
+                </div>
+
+                <!-- Horizontal scrollable swipe roles -->
+                <div class="flex gap-4 overflow-x-auto pb-4 pt-1 no-scrollbar -mx-6 px-6 snap-x">
+                    <!-- Card 1: Software/Web Developer -->
+                    <div class="snap-center shrink-0 w-64 glass-card rounded-2xl p-4 border border-brandCyan/20">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-cyan flex items-center justify-center text-white shadow-sm mb-3">
+                            <i class="fas fa-code text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900">Software & Web Developer</h4>
+                        <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Membangun arsitektur web, aplikasi mobile, serta logika back-end bisnis.</p>
+                        <div class="mt-3.5 pt-3 border-t border-slate-100/60">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Core Tools</p>
+                            <span class="inline-block px-2 py-0.5 mt-1 bg-cyan-50 border border-cyan-100 rounded text-[9px] font-semibold text-[#00F2FE]">HTML, CSS, JS, Python, React, Laravel</span>
+                        </div>
+                    </div>
+                    <!-- Card 2: Game Developer & Designer -->
+                    <div class="snap-center shrink-0 w-64 glass-card rounded-2xl p-4 border border-brandOrange/20">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-sunny flex items-center justify-center text-white shadow-sm mb-3">
+                            <i class="fas fa-gamepad text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900">Game Dev & Designer</h4>
+                        <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Merancang mekanik gim, alur cerita, grafik 2D/3D, serta interaksi pemain.</p>
+                        <div class="mt-3.5 pt-3 border-t border-slate-100/60">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Core Tools</p>
+                            <span class="inline-block px-2 py-0.5 mt-1 bg-amber-50 border border-amber-100 rounded text-[9px] font-semibold text-[#FF9F00]">Unity, Unreal, C#, C++, Blender</span>
+                        </div>
+                    </div>
+                    <!-- Card 3: UI/UX Designer -->
+                    <div class="snap-center shrink-0 w-64 glass-card rounded-2xl p-4 border border-brandPurple/20">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-lavender flex items-center justify-center text-white shadow-sm mb-3">
+                            <i class="fas fa-palette text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900">UI/UX Designer</h4>
+                        <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Melakukan riset kebutuhan pengguna & merancang antarmuka visual app.</p>
+                        <div class="mt-3.5 pt-3 border-t border-slate-100/60">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Core Tools</p>
+                            <span class="inline-block px-2 py-0.5 mt-1 bg-purple-50 border border-purple-100 rounded text-[9px] font-semibold text-[#623CEA]">Figma, Adobe XD, Wireframing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matrix Section -->
+                <div class="mt-5">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Matriks Kompetensi (Skills Matrix)</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-1.5 text-brandCyan text-xs font-bold mb-1.5">
+                                <i class="fas fa-brain"></i> Hard Skills
+                            </div>
+                            <ul class="text-[10px] text-slate-600 space-y-1 leading-normal list-disc list-inside">
+                                <li>Pemrograman Dasar</li>
+                                <li>Struktur Data</li>
+                                <li>Version Control (Git)</li>
+                                <li>Prinsip Dasar UI/UX</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-1.5 text-brandPurple text-xs font-bold mb-1.5">
+                                <i class="fas fa-user-friends"></i> Soft Skills
+                            </div>
+                            <ul class="text-[10px] text-slate-600 space-y-1 leading-normal list-disc list-inside">
+                                <li>Problem Solving</li>
+                                <li>Critical Thinking</li>
+                                <li>Komunikasi</li>
+                                <li>Adaptasi Tools AI</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unified Navigation Footer -->
+                <div class="mt-8 pt-4 border-t border-slate-200">
+                    <button onclick="navigateNextMaterial('app-startup')" class="w-full py-3.5 bg-gradient-sunny text-white rounded-2xl text-xs font-extrabold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                        Materi Selanjutnya: Techpreneur <i class="fas fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- APP 2: TECHPRENEURSHIP & BUSINESS WORKSHOP -->
+        <div id="app-startup" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-startup')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Techpreneur</span>
+                <button onclick="showHelp('techpreneur')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-question text-xs"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <div class="mb-5">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-brandOrange uppercase tracking-wider">Digital Economy</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-2">Peluang Kewirausahaan Digital</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-1">Membangun startup micro dan menghasilkan karya bernilai ekonomi sejak di bangku sekolah.</p>
+                </div>
+
+                <!-- 4 Model Bisnis Swiper/Grid -->
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">4 Model Bisnis Anak Muda</h4>
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div class="p-3 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <i class="fas fa-laptop-code text-brandCyan text-lg mb-2"></i>
+                        <h5 class="text-xs font-bold text-slate-800">Freelancing & Services</h5>
+                        <p class="text-[9px] text-slate-400 mt-1 leading-normal">Menawarkan jasa web/UI di Upwork, Fastwork, dll.</p>
+                    </div>
+                    <div class="p-3 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <i class="fas fa-gamepad text-brandOrange text-lg mb-2"></i>
+                        <h5 class="text-xs font-bold text-slate-800">Indie Game Studio</h5>
+                        <p class="text-[9px] text-slate-400 mt-1 leading-normal">Bikin gim/app mini lalu pasang AdSense.</p>
+                    </div>
+                    <div class="p-3 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <i class="fas fa-cube text-brandPurple text-lg mb-2"></i>
+                        <h5 class="text-xs font-bold text-slate-800">Micro-SaaS & Template</h5>
+                        <p class="text-[9px] text-slate-400 mt-1 leading-normal">Jual aset 3D, plugin, atau template web.</p>
+                    </div>
+                    <div class="p-3 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <i class="fas fa-hashtag text-brandRed text-lg mb-2"></i>
+                        <h5 class="text-xs font-bold text-slate-800">Tech Content Creator</h5>
+                        <p class="text-[9px] text-slate-400 mt-1 leading-normal">Bagi ilmu di TikTok/YT & jual e-book.</p>
+                    </div>
+                </div>
+
+                <!-- Lembar Kerja Startup Brainstorming Form -->
+                <div class="glass-card rounded-2xl p-4 border border-brandPurple/15 mb-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-lightbulb text-brandOrange text-lg"></i>
+                        <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Ide Micro-Startup Kamu</h4>
+                    </div>
+                    <form id="startup-form" class="space-y-3.5" onsubmit="saveStartupData(event)">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Nama Produk / Agensi</label>
+                            <input id="startup-name" type="text" placeholder="Contoh: CantinApp / PixelForge" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandPurple" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Masalah yang Ditemukan</label>
+                            <textarea id="startup-problem" rows="2" placeholder="Contoh: Antrean kantin terlalu panjang saat jam istirahat" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandPurple" required></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Solusi Aplikasi / Perangkat Lunak</label>
+                            <input id="startup-solution" type="text" placeholder="Contoh: Sistem reservasi pesanan kantin online" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandPurple" required>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Model Monetisasi</label>
+                            <select id="startup-monetization" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandPurple">
+                                <option value="Layanan Jasa">Layanan Jasa (Service Model)</option>
+                                <option value="Iklan (AdSense)">Monetisasi Iklan (AdSense)</option>
+                                <option value="Penjualan Aset">Penjualan Aset / Template</option>
+                                <option value="Sistem Berlangganan">Sistem Langganan (SaaS)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-gradient-lavender text-white rounded-xl text-xs font-bold shadow-md hover:opacity-90 transition-all">
+                            <i class="fas fa-save mr-1.5"></i> Simpan Rancangan Ide
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Prev & Next Navigation Footer -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
+                    <button onclick="navigateNextMaterial('app-career')" class="w-1/3 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fas fa-arrow-left text-[10px]"></i> Kembali
+                    </button>
+                    <button onclick="navigateNextMaterial('app-avatar')" class="w-2/3 py-3.5 bg-gradient-lavender text-white rounded-2xl text-xs font-extrabold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                        Selanjutnya <i class="fas fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- APP 3: AVATAR CENTER & PROFESSIONAL BIO CREATOR -->
+        <div id="app-avatar" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-avatar')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Personal Brand</span>
+                <button onclick="showHelp('branding')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-question text-xs"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <!-- Avatar Setup -->
+                <div class="flex flex-col items-center mb-6">
+                    <div class="relative group">
+                        <div class="w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden bg-gradient-lavender flex items-center justify-center text-white font-extrabold text-3xl">
+                            <img id="avatar-preview-img" src="https://placehold.co/150x150/623CEA/ffffff?text=X" class="w-full h-full object-cover hidden" alt="Avatar">
+                            <span id="avatar-preview-placeholder">X</span>
+                        </div>
+                        <button onclick="openApp('app-camera')" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-brandCyan text-white border-2 border-white flex items-center justify-center shadow shadow-slate-900/10">
+                            <i class="fas fa-camera text-xs"></i>
+                        </button>
+                    </div>
+                    <h3 id="avatar-display-name" class="text-md font-extrabold text-slate-900 mt-2.5">Digital Talent</h3>
+                    <p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">SMK PPLG Student Passport</p>
+                </div>
+
+                <!-- Digital Pillars Grid -->
+                <div class="mb-5">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3.5">3 Pilar Platform Digital</h4>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="p-3 bg-white rounded-2xl border border-slate-100 text-center">
+                            <i class="fab fa-github text-[#181717] text-xl mb-1"></i>
+                            <h5 class="text-[9px] font-bold text-slate-800">GitHub</h5>
+                            <p class="text-[8px] text-slate-400">Kode & Repo</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-2xl border border-slate-100 text-center">
+                            <i class="fab fa-linkedin text-[#0A66C2] text-xl mb-1"></i>
+                            <h5 class="text-[9px] font-bold text-slate-800">LinkedIn</h5>
+                            <p class="text-[8px] text-slate-400">Karir & Relasi</p>
+                        </div>
+                        <div class="p-3 bg-white rounded-2xl border border-slate-100 text-center">
+                            <i class="fab fa-behance text-[#1769ff] text-xl mb-1"></i>
+                            <h5 class="text-[9px] font-bold text-slate-800">Behance</h5>
+                            <p class="text-[8px] text-slate-400">Visual Portfolio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Bio Generator Form -->
+                <div class="glass-card rounded-2xl p-4 border border-brandCyan/20">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-signature text-brandCyan text-lg"></i>
+                        <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Formula Bio Generator</h4>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wide mb-1">Nama Lengkap</label>
+                            <input id="input-full-name" oninput="updateBioPreview()" type="text" placeholder="Contoh: Arlene Fox" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wide mb-1">Peran / Status Akademik</label>
+                            <input id="input-role" oninput="updateBioPreview()" type="text" placeholder="Contoh: PPLG Student at SMK" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wide mb-1">Fokus Keahlian / Domain Minat</label>
+                            <input id="input-expertise" oninput="updateBioPreview()" type="text" placeholder="Contoh: Aspiring Front-End Developer" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandCyan">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wide mb-1">Proyek yang Sedang Dipelajari</label>
+                            <input id="input-learning" oninput="updateBioPreview()" type="text" placeholder="Contoh: Building Web Apps with Tailwind CSS" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-brandCyan">
+                        </div>
+
+                        <!-- Live Generated Output Area -->
+                        <div class="mt-4 p-3 bg-slate-900 rounded-xl border border-slate-800">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-[8px] font-bold text-slate-500 uppercase tracking-wider">LinkedIn Headline Preview</span>
+                                <button onclick="copyGeneratedBio()" class="text-brandCyan text-[10px] font-bold hover:underline">
+                                    <i class="fas fa-copy mr-1"></i> Salin Bio
+                                </button>
+                            </div>
+                            <p id="generated-bio-text" class="text-[10px] text-slate-300 italic leading-relaxed">Masukkan info di atas untuk merangkai Bio profesional pertama kamu...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prev & Next Navigation Footer -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
+                    <button onclick="navigateNextMaterial('app-startup')" class="w-1/3 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fas fa-arrow-left text-[10px]"></i> Kembali
+                    </button>
+                    <button onclick="navigateNextMaterial('app-roadmap')" class="w-2/3 py-3.5 bg-gradient-strawberry text-white rounded-2xl text-xs font-extrabold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                        Selanjutnya <i class="fas fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- APP 4: THE 3-YEAR LEVELING ROADMAP -->
+        <div id="app-roadmap" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-roadmap')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Career Roadmap</span>
+                <button onclick="showHelp('roadmap')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-question text-xs"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <!-- Roadmap Circular Completion Indicator -->
+                <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between mb-5">
+                    <div class="flex-1 pr-4">
+                        <h4 class="text-xs font-extrabold text-slate-800">Kesiapan Tahun Pertama</h4>
+                        <p class="text-[10px] text-slate-400 mt-1 leading-normal">Ceklis target kelas 10 di bawah untuk mempercepat persentase kesiapan industri kamu.</p>
+                    </div>
+                    <!-- Radial Chart -->
+                    <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="32" cy="32" r="26" stroke="#f1f5f9" stroke-width="4.5" fill="transparent"/>
+                            <circle id="roadmap-circle-bar" cx="32" cy="32" r="26" stroke="url(#sunny-grad)" stroke-width="5" fill="transparent" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="progress-ring__circle"/>
+                            <defs>
+                                <linearGradient id="sunny-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FF9F00"/>
+                                    <stop offset="100%" stop-color="#FFC72C"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span id="roadmap-percent-label" class="absolute text-xs font-extrabold text-slate-800">0%</span>
+                    </div>
+                </div>
+
+                <!-- Roadmap Levels Timeline -->
+                <div class="space-y-4 mb-6 relative pl-5 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                    <!-- Level 1 -->
+                    <div class="relative">
+                        <!-- Left timeline node dot -->
+                        <div class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-gradient-cyan border-2 border-white flex items-center justify-center z-10"></div>
+                        <div class="p-3.5 bg-white rounded-xl shadow-sm border border-slate-100">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full text-[8px] font-extrabold text-cyan-600 bg-cyan-50">LEVEL 1</span>
+                                <span class="text-[9px] font-semibold text-slate-400">Kelas 10 (Exploration)</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Foundation and Tools Core Mastery</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Kuasai konsep logika, algoritma dasar, pemrograman terstruktur, Git, dan minimal 3 proyek mini.</p>
+                        </div>
+                    </div>
+                    <!-- Level 2 -->
+                    <div class="relative">
+                        <div class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center z-10"></div>
+                        <div class="p-3.5 bg-white rounded-xl shadow-sm border border-slate-100">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full text-[8px] font-extrabold text-slate-400 bg-slate-100">LEVEL 2</span>
+                                <span class="text-[9px] font-semibold text-slate-400">Kelas 11 (Specialization)</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Framework and Real Projects Implementation</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Spesialisasi jalur utama (Front-End/Game), pelajari framework modern (React, Laravel, Unity), ikut hackathon.</p>
+                        </div>
+                    </div>
+                    <!-- Level 3 -->
+                    <div class="relative">
+                        <div class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center z-10"></div>
+                        <div class="p-3.5 bg-white rounded-xl shadow-sm border border-slate-100">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full text-[8px] font-extrabold text-slate-400 bg-slate-100">LEVEL 3</span>
+                                <span class="text-[9px] font-semibold text-slate-400">Kelas 12 (Industry Ready)</span>
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800">Internship and Professional Portfolios</h4>
+                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Menjalani Praktik Kerja Lapangan (PKL), sertifikasi BNSP/internasional, launching portfolio akhir.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Target Tahun Pertama (Parsed from PDF Module) -->
+                <div class="glass-card rounded-2xl p-4 border border-brandOrange/20 mb-6">
+                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">Tahun Pertama Target Checklist</h4>
+                    <div class="space-y-2.5">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-github" onchange="calculateRoadmapProgress()" class="mt-0.5 rounded text-brandOrange focus:ring-brandOrange">
+                            <div class="text-[11px] text-slate-600 leading-normal">
+                                <span class="font-bold text-slate-800 block">Akun GitHub Aktif</span>
+                                Minimal memuat 5 repositori proyek latihan koding mandiri.
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-linkedin" onchange="calculateRoadmapProgress()" class="mt-0.5 rounded text-brandOrange focus:ring-brandOrange">
+                            <div class="text-[11px] text-slate-600 leading-normal">
+                                <span class="font-bold text-slate-800 block">Profil LinkedIn Profesional</span>
+                                Sudah terhubung dengan minimal rekan sekelas, guru, dan mentor.
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-portfolio" onchange="calculateRoadmapProgress()" class="mt-0.5 rounded text-brandOrange focus:ring-brandOrange">
+                            <div class="text-[11px] text-slate-600 leading-normal">
+                                <span class="font-bold text-slate-800 block">Online Website Portfolio</span>
+                                Berhasil meng-online-kan minimal 1 link web portfolio karya pertama.
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Prev & Next Navigation Footer -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
+                    <button onclick="navigateNextMaterial('app-avatar')" class="w-1/3 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fas fa-arrow-left text-[10px]"></i> Kembali
+                    </button>
+                    <button onclick="navigateNextMaterial('app-ai-quests')" class="w-2/3 py-3.5 bg-slate-800 text-brandCyan border border-slate-700/50 rounded-2xl text-xs font-extrabold shadow-md hover:bg-slate-750 transition-all flex items-center justify-center gap-2">
+                        Selanjutnya <i class="fas fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- APP 5: AI COMPANION & ACTION PLAN QUESTS -->
+        <div id="app-ai-quests" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-ai-quests')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">AI Hub & Quests</span>
+                <button onclick="showHelp('ai-quests')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-question text-xs"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <!-- AI Ethic Guide -->
+                <div class="mb-5">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-slate-800 uppercase tracking-wider">AI Integration Hub</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-2">AI Era: Asisten Bukan Otak Utama</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-1">Gunakan kecerdasan buatan untuk akselerasi produktivitas koding hingga 10 kali lipat secara bijak.</p>
+                </div>
+
+                <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm mb-5 space-y-3">
+                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Prinsip AI-Assisted Developer</h4>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i class="fas fa-lightbulb text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-600 leading-relaxed"><span class="font-bold text-slate-800">Sebagai Asisten:</span> Gunakan AI untuk debugging, cari konsep, atau error solving. Jangan langsung copy-paste total tanpa dipahami.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded bg-indigo-50 text-indigo-500 flex items-center justify-center shrink-0">
+                            <i class="fas fa-terminal text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-600 leading-relaxed"><span class="font-bold text-slate-800">Prompt Engineering:</span> Berikan instruksi yang spesifik, kontekstual, dan runut untuk hasil kode terbaik dari model AI.</p>
+                    </div>
+                </div>
+
+                <!-- Weekly Action Quests Block -->
+                <div class="glass-card rounded-2xl p-4 border border-brandPurple/20 mb-6">
+                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">Weekly Action Quests (First Quest)</h4>
+                    <div class="space-y-3">
+                        
+                        <!-- Quest 1 -->
+                        <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div id="quest-icon-1" class="w-8 h-8 rounded-lg bg-indigo-50 text-brandPurple flex items-center justify-center shrink-0">
+                                    <i class="fas fa-lock-open text-xs"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800">Quest 1: Connect GitHub</h5>
+                                    <p class="text-[9px] text-slate-400">Buat akun GitHub profesional pertamamu.</p>
+                                </div>
+                            </div>
+                            <button id="btn-quest-1" onclick="toggleQuest(1)" class="px-3 py-1 bg-gradient-lavender text-white text-[10px] font-bold rounded-lg shadow-sm">Buka</button>
+                        </div>
+
+                        <!-- Quest 2 -->
+                        <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div id="quest-icon-2" class="w-8 h-8 rounded-lg bg-indigo-50 text-brandPurple flex items-center justify-center shrink-0">
+                                    <i class="fas fa-lock-open text-xs"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800">Quest 2: Setup LinkedIn</h5>
+                                    <p class="text-[9px] text-slate-400">Atur kalimat Bio/Headline di LinkedIn.</p>
+                                </div>
+                            </div>
+                            <button id="btn-quest-2" onclick="toggleQuest(2)" class="px-3 py-1 bg-gradient-lavender text-white text-[10px] font-bold rounded-lg shadow-sm">Buka</button>
+                        </div>
+
+                        <!-- Quest 3 -->
+                        <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <div id="quest-icon-3" class="w-8 h-8 rounded-lg bg-indigo-50 text-brandPurple flex items-center justify-center shrink-0">
+                                    <i class="fas fa-lock-open text-xs"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800">Quest 3: App Idea Pitch</h5>
+                                    <p class="text-[9px] text-slate-400">Rancang 1 konsep aplikasi impian kamu.</p>
+                                </div>
+                            </div>
+                            <button id="btn-quest-3" onclick="toggleQuest(3)" class="px-3 py-1 bg-gradient-lavender text-white text-[10px] font-bold rounded-lg shadow-sm">Buka</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Prev & Home Navigation Footer -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex gap-3">
+                    <button onclick="navigateNextMaterial('app-roadmap')" class="w-1/3 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fas fa-arrow-left text-[10px]"></i> Kembali
+                    </button>
+                    <button onclick="closeAllApps()" class="w-2/3 py-3.5 bg-gradient-cyan text-white rounded-2xl text-xs font-extrabold shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                        Selesai Pembelajaran! <i class="fas fa-home text-[10px]"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- APP 6: INTERACTIVE PDF MODUL VIEW -->
+        <div id="app-pdf" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-pdf')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Bahan Ajar Viewer</span>
+                <button onclick="showHelp('pdf')" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-question text-xs"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <div class="mb-4">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-rose-600 uppercase tracking-wider">Modul Terlampir</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-2">Bahan Ajar - Level Up Your Career PPLG</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-1">Daftar isi lengkap, modul, silabus, dan tantangan karier dari dokumen referensi utama Yuanda Eka Saputra.</p>
+                </div>
+
+                <!-- Custom Embedded visual catalog representations of pages 1 to 5 of PDF -->
+                <div class="space-y-4 mb-6">
+                    <!-- Page 1 block -->
+                    <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-slate-300 transition-all cursor-pointer" onclick="openApp('app-career')">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-brandCyan uppercase tracking-widest">Halaman 1</span>
+                            <span class="text-[9px] text-slate-400">Navigasi Peta Profesi</span>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-slate-800">Menavigasi Peluang & Branding Diri di Industri PPLG</h4>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-normal">Pengantar, deskripsi profesi utama (Software Developer, Game Dev, UI/UX, AI, QA), & Matriks Kompetensi Digital.</p>
+                    </div>
+
+                    <!-- Page 2 block -->
+                    <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-slate-300 transition-all cursor-pointer" onclick="openApp('app-startup')">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-brandOrange uppercase tracking-widest">Halaman 2</span>
+                            <span class="text-[9px] text-slate-400">Techpreneurship Hub</span>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-slate-800">Techpreneurship - Peluang Kewirausahaan Digital</h4>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-normal">4 Model Bisnis Anak Muda, Problem Discovery, & Lembar Kerja Kelompok Micro-Startup Brainstorming.</p>
+                    </div>
+
+                    <!-- Page 3 block -->
+                    <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-slate-300 transition-all cursor-pointer" onclick="openApp('app-avatar')">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-brandPurple uppercase tracking-widest">Halaman 3</span>
+                            <span class="text-[9px] text-slate-400">Personal Branding</span>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-slate-800">Build Your Avatar - Branding & Portofolio</h4>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-normal">Pentingnya jejak digital sejak kelas 10, 3 Pilar Platform (GitHub, LinkedIn, Behance), & Formula Bio LinkedIn.</p>
+                    </div>
+
+                    <!-- Page 4 block -->
+                    <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-slate-300 transition-all cursor-pointer" onclick="openApp('app-roadmap')">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-brandRed uppercase tracking-widest">Halaman 4</span>
+                            <span class="text-[9px] text-slate-400">Three-Year Tracker</span>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-slate-800">The 3-Year Career Roadmap (SMK Leveling Up)</h4>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-normal">Tingkatan Level 1, 2, dan 3. Serta Checklist target kelulusan dan pematangan portofolio digital tahun pertama.</p>
+                    </div>
+
+                    <!-- Page 5 block -->
+                    <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-slate-300 transition-all cursor-pointer" onclick="openApp('app-ai-quests')">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-slate-700 uppercase tracking-widest">Halaman 5</span>
+                            <span class="text-[9px] text-slate-400">Future AI Guide</span>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-slate-800">Navigating AI Era, Cyber Security, & Quests</h4>
+                        <p class="text-[10px] text-slate-500 mt-1 leading-normal">Etika AI developer, keamanan siber, hak cipta digital, dan 3 tantangan Quest tindakan nyata minggu ini.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- APP 7: ROLE ARCHETYPE MINI QUEST INTERACTIVE GAME -->
+        <div id="app-quiz" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-quiz')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Role Archetype Quiz</span>
+                <button onclick="resetQuiz()" class="text-brandCyan text-xs font-bold hover:underline">
+                    Reset
+                </button>
+            </div>
+            
+            <div id="quiz-container" class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50 flex flex-col justify-between">
+                <!-- Inside layout wrapper for slides -->
+                <div class="w-full flex-1 flex flex-col justify-center py-6">
+                    
+                    <!-- Progress top bar status -->
+                    <div class="w-full bg-slate-200 h-1 rounded-full mb-6 relative overflow-hidden">
+                        <div id="quiz-progress-bar" class="absolute top-0 left-0 bottom-0 bg-brandCyan w-0 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Dynamic Card slide layout -->
+                    <div id="quiz-question-card" class="glass-card rounded-3xl p-6 border border-slate-150 shadow-md text-center">
+                        <div id="quiz-question-icon" class="w-14 h-14 rounded-2xl bg-cyan-50 text-brandCyan flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <span id="quiz-question-number" class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">Pertanyaan 1 dari 3</span>
+                        <h4 id="quiz-question-text" class="text-sm font-extrabold text-slate-800 leading-relaxed mb-6">Apakah kamu tertantang memecahkan masalah logika matematika?</h4>
+                        
+                        <!-- Answers layouts buttons -->
+                        <div class="space-y-3">
+                            <button onclick="handleAnswer(true)" class="w-full py-3 border-2 border-slate-100 hover:border-brandCyan hover:bg-cyan-50/50 bg-white rounded-xl text-xs font-bold text-slate-700 transition-all">Ya, Saya Sangat Tertantang!</button>
+                            <button onclick="handleAnswer(false)" class="w-full py-3 border-2 border-slate-100 hover:border-slate-300 bg-white rounded-xl text-xs font-bold text-slate-500 transition-all">Tidak Terlalu Tertarik</button>
+                        </div>
+                    </div>
+
+                    <!-- Results Screen wrapper layout (hidden by default) -->
+                    <div id="quiz-result-card" class="hidden text-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-sunny text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="text-md font-extrabold text-slate-800 uppercase tracking-wider mb-1">Potensi Peran Karir Kamu</h3>
+                        <h2 id="quiz-result-title" class="text-2xl font-extrabold text-brandPurple leading-none mb-3">UI/UX Designer</h2>
+                        <p id="quiz-result-desc" class="text-xs text-slate-500 leading-relaxed px-2 mb-6">Kamu menyukai keindahan estetika visual, penataan antarmuka, serta merancang pengalaman navigasi aplikasi modern.</p>
+                        
+                        <div class="p-4 bg-white rounded-2xl border border-slate-100 inline-block text-left w-full">
+                            <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest block mb-2">Rekomendasi Langkah Awal</span>
+                            <div class="flex items-center gap-3">
+                                <i class="fab fa-figma text-xl text-slate-800"></i>
+                                <p class="text-[10px] text-slate-600 leading-normal">Mulai pelajari wireframing, layout grid, dan manipulasi prototipe interaktif di alat Figma.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- APP 8: MICRO-STARTUP IDEA PAD NOTES -->
+        <div id="app-notes" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-notes')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">Ide Kas</span>
+                <button onclick="clearNotes()" class="text-slate-400 text-xs hover:text-slate-600">Hapus</button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50">
+                <div class="mb-5">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold text-white bg-amber-500 uppercase tracking-wider">Ideation Pad</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-2">Daftar Ide Kas Kelas & Agensi</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mt-1">Coretan coretan kreatifitas, ide pemecahan masalah kantin atau lingkungan sekolah.</p>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <!-- Note box inputs -->
+                    <textarea id="note-input-field" rows="3" placeholder="Tuliskan ide aplikasi baru kamu disini..." class="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 shadow-sm"></textarea>
+                    <button onclick="saveNote()" class="w-full py-2.5 bg-amber-500 text-white rounded-xl text-xs font-bold shadow hover:bg-amber-600 transition-all">Tambahkan Catatan Ide</button>
+                </div>
+
+                <!-- Live listed visual notes -->
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Catatan Kamu</h4>
+                <div id="notes-list" class="space-y-3">
+                    <p class="text-xs text-slate-400 italic text-center py-4">Belum ada ide yang dicatat. Mulai ketik ide agensimu!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYSTEM APP: HARDWARE CAMERA VIEWPORT -->
+        <div id="app-camera" class="app-window absolute inset-0 bg-[#000000] z-30 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <!-- Camera controls toolbar -->
+            <div class="px-6 py-3 flex justify-between items-center bg-black/50 absolute top-12 left-0 right-0 z-40">
+                <button onclick="closeApp('app-camera')" class="text-white text-sm font-bold flex items-center gap-1">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+                <span class="text-white text-xs font-semibold">Camera Capture</span>
+                <span class="w-6"></span>
+            </div>
+
+            <!-- Full View Stream viewport canvas -->
+            <div class="flex-1 relative flex items-center justify-center overflow-hidden">
+                <video id="camera-stream" class="w-full h-full object-cover" autoplay playsinline></video>
+                <!-- Image canvas preview visual freeze -->
+                <canvas id="camera-canvas" class="hidden"></canvas>
+                <!-- Fallback file input if camera permission fails -->
+                <div id="camera-fallback" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center text-center p-6 hidden">
+                    <i class="fas fa-camera-slash text-slate-600 text-4xl mb-4"></i>
+                    <p class="text-xs text-slate-400 mb-4 leading-relaxed">Kamera tidak dapat diakses atau diblokir. Pilih foto dari galeri untuk mengganti avatar.</p>
+                    <input type="file" id="camera-file-input" onchange="handleFileAvatarUpload(event)" class="hidden">
+                    <label for="camera-file-input" class="px-4 py-2 bg-gradient-cyan text-white text-xs font-bold rounded-xl cursor-pointer shadow">Pilih File Foto</label>
+                </div>
+            </div>
+
+            <!-- Shutter operational control footer layout -->
+            <div class="h-32 bg-black flex items-center justify-center gap-12 z-40 relative">
+                <!-- Preset options selection button -->
+                <button onclick="applyPresetAvatar()" class="w-10 h-10 rounded-full border border-white/20 bg-white/10 text-white flex items-center justify-center text-sm">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+                <!-- Big physical styled capture button trigger -->
+                <button onclick="capturePhoto()" class="w-18 h-18 rounded-full border-4 border-white bg-transparent flex items-center justify-center p-1 group">
+                    <div class="w-full h-full rounded-full bg-white group-active:bg-white/85 transition-all"></div>
+                </button>
+                <!-- Empty spacing helper to look like official native controls -->
+                <div class="w-10"></div>
+            </div>
+        </div>
+
+        <!-- SYSTEM APP: PROFESSIONAL DIGITAL IDENTITY CARD SUMMARY -->
+        <div id="app-profile" class="app-window absolute inset-0 bg-[#FAFAFC] z-20 flex flex-col pt-12 transform translate-y-full opacity-0 pointer-events-none transition-all duration-300">
+            <div class="px-6 py-3 flex justify-between items-center border-b border-slate-100 bg-white shadow-sm shrink-0">
+                <button onclick="closeApp('app-profile')" class="flex items-center gap-1.5 text-slate-800 font-bold text-sm">
+                    <i class="fas fa-chevron-left"></i> Kembali
+                </button>
+                <span class="text-sm font-extrabold text-slate-900 tracking-wide">ID Passport</span>
+                <span class="w-10"></span>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto px-6 py-5 no-scrollbar bg-slate-50 flex flex-col justify-between">
+                <!-- Outer styling box mimicking identity cards -->
+                <div class="w-full py-2">
+                    
+                    <div class="bg-gradient-lavender rounded-[32px] p-5 text-white shadow-xl relative overflow-hidden mb-6">
+                        <!-- Card chip and wave backgrounds -->
+                        <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10 pointer-events-none"></div>
+                        <div class="absolute right-4 top-4 text-xs font-bold text-white/50 tracking-wider">PPLG OS PASSPORT</div>
+                        
+                        <div class="flex items-center gap-4 mt-2">
+                            <div class="w-16 h-16 rounded-2xl border-2 border-white/40 overflow-hidden bg-white/10 flex items-center justify-center font-extrabold text-2xl shrink-0 shadow-inner">
+                                <img id="id-card-avatar" src="https://placehold.co/150x150/623CEA/ffffff?text=X" class="w-full h-full object-cover hidden" alt="Avatar">
+                                <span id="id-card-avatar-placeholder">X</span>
+                            </div>
+                            <div>
+                                <h3 id="id-card-name" class="text-base font-extrabold leading-tight">Digital Talent</h3>
+                                <p class="text-[10px] text-white/60 font-semibold tracking-wide">Fase E / Kelas X</p>
+                                <span id="id-card-role-label" class="inline-block px-2 py-0.5 mt-1.5 bg-white/20 rounded-full text-[8px] font-bold tracking-wider">FUTURE WEB DEV</span>
+                            </div>
+                        </div>
+
+                        <!-- Micro matrix information indicators -->
+                        <div class="grid grid-cols-2 gap-4 mt-6 pt-5 border-t border-white/15">
+                            <div>
+                                <span class="text-[8px] text-white/50 uppercase tracking-widest block font-bold">Agensi Digital Ide</span>
+                                <span id="id-card-startup-name" class="text-xs font-bold">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[8px] text-white/50 uppercase tracking-widest block font-bold">Quests Completed</span>
+                                <span id="id-card-quest-status" class="text-xs font-bold">0 / 3 Done</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Achievements milestones block -->
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Sertifikasi & Pencapaian</h4>
+                    <div class="space-y-2.5">
+                        <div class="p-3 bg-white rounded-xl border border-slate-100 flex items-center gap-3">
+                            <i class="fas fa-stamp text-amber-500 text-lg"></i>
+                            <div>
+                                <h5 class="text-xs font-bold text-slate-800">Siswa Baru SMK PPLG</h5>
+                                <p class="text-[9px] text-slate-400">Tergabung resmi sebagai talenta digital Fase E.</p>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl border border-slate-100 flex items-center gap-3">
+                            <i class="fas fa-stamp text-brandCyan text-lg"></i>
+                            <div>
+                                <h5 class="text-xs font-bold text-slate-800">Personal Branding Starter</h5>
+                                <p class="text-[9px] text-slate-400">Profil LinkedIn & bio representatif selesai dirakit.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer disclaimer or support note -->
+                <div class="text-center py-4">
+                    <p class="text-[9px] text-slate-400">Dirancang Khusus untuk Media Pembelajaran PPLG Interaktif.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Custom Popups Notification Dialog Layer -->
+    <div id="os-toast" class="fixed bottom-24 md:bottom-12 left-1/2 -translate-x-1/2 px-5 py-3 glass-os-dark border border-white/10 rounded-2xl text-white text-xs font-bold shadow-xl flex items-center gap-2 z-50 pointer-events-none transform translate-y-12 opacity-0 transition-all duration-300">
+        <i class="fas fa-info-circle text-brandCyan"></i>
+        <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <script>
+        // System state variable registers
+        let currentOpenAppId = null;
+        let activeVideoTrack = null;
+        let selectedAnswers = [];
+
+        // Dynamic State Storage Object (Hydrates from/to localStorage)
+        let systemState = {
+            username: "Digital Talent",
+            avatarUrl: null,
+            startup: {
+                name: "",
+                problem: "",
+                solution: "",
+                monetization: ""
+            },
+            bio: {
+                fullName: "",
+                role: "",
+                expertise: "",
+                learning: ""
+            },
+            roadmap: {
+                github: false,
+                linkedin: false,
+                portfolio: false
+            },
+            quests: {
+                q1: false,
+                q2: false,
+                q3: false
+            },
+            notes: []
+        };
+
+        window.addEventListener('load', () => {
+            // Setup Live Digital Clock loop
+            startClockLoop();
+            // Setup battery simulator text
+            simulateBatteryStatus();
+            // Hydrate local caching variables
+            hydrateSystemState();
+            // Run global state update UI refreshes
+            updateAllStateUI();
+        });
+
+        // Dynamic Clock Loop generator
+        function startClockLoop() {
+            const timeEl = document.getElementById('system-time');
+            const updateClock = () => {
+                const now = new Date();
+                let hours = now.getHours().toString().padStart(2, '0');
+                let minutes = now.getMinutes().toString().padStart(2, '0');
+                timeEl.textContent = `${hours}:${minutes}`;
+            };
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        // Battery level mock simulator
+        function simulateBatteryStatus() {
+            const batteryText = document.getElementById('system-battery-percent');
+            const batteryPct = Math.floor(Math.random() * (100 - 85 + 1)) + 85; 
+            batteryText.textContent = `${batteryPct}%`;
+        }
+
+        function hydrateSystemState() {
+            const storedState = localStorage.getItem('pplg_os_v1');
+            if (storedState) {
+                try {
+                    systemState = JSON.parse(storedState);
+                } catch(e) {
+                    console.error("Hydration parsing failed", e);
+                }
+            }
+        }
+
+        function saveStateToCache() {
+            localStorage.setItem('pplg_os_v1', JSON.stringify(systemState));
+            updateAllStateUI();
+        }
+
+        function syncSwipeIndicator() {
+            const container = document.getElementById('homescreen-swipe-container');
+            const dot1 = document.getElementById('swipe-dot-1');
+            const dot2 = document.getElementById('swipe-dot-2');
+            
+            if (!container || !dot1 || !dot2) return;
+            
+            const scrollX = container.scrollLeft;
+            const screenWidth = container.clientWidth;
+            
+            // Determine active page
+            if (scrollX < screenWidth * 0.5) {
+                dot1.className = "w-2 h-2 rounded-full bg-brandCyan transition-all duration-300";
+                dot2.className = "w-1.5 h-1.5 rounded-full bg-white/40 transition-all duration-300";
+            } else {
+                dot1.className = "w-1.5 h-1.5 rounded-full bg-white/40 transition-all duration-300";
+                dot2.className = "w-2 h-2 rounded-full bg-brandCyan transition-all duration-300";
+            }
+        }
+
+        function openApp(appId) {
+            // Close any currently running viewport logic to free CPU
+            if (currentOpenAppId && currentOpenAppId !== appId) {
+                closeApp(currentOpenAppId);
+            }
+
+            const targetApp = document.getElementById(appId);
+            if (!targetApp) return;
+
+            // Apply entry animations
+            targetApp.classList.remove('pointer-events-none', 'translate-y-full', 'opacity-0');
+            targetApp.classList.add('translate-y-0', 'opacity-100');
+            currentOpenAppId = appId;
+
+            // Trigger specific actions on selected systems
+            if (appId === 'app-camera') {
+                initiateCameraHardware();
+            } else if (appId === 'app-quiz') {
+                resetQuiz();
+            } else if (appId === 'app-notes') {
+                renderNotes();
+            }
+        }
+
+        function closeApp(appId) {
+            const targetApp = document.getElementById(appId);
+            if (!targetApp) return;
+
+            // Apply exit animations
+            targetApp.classList.add('pointer-events-none', 'translate-y-full', 'opacity-0');
+            targetApp.classList.remove('translate-y-0', 'opacity-100');
+            
+            if (currentOpenAppId === appId) {
+                currentOpenAppId = null;
+            }
+
+            // Clean up system processes (i.e., Camera streams)
+            if (appId === 'app-camera') {
+                stopCameraHardware();
+            }
+        }
+
+        function navigateNextMaterial(nextAppId) {
+            if (currentOpenAppId) {
+                const currentId = currentOpenAppId;
+                closeApp(currentId);
+                // Tiny delay of 250ms for elegant cross-fade layout transitions
+                setTimeout(() => {
+                    openApp(nextAppId);
+                }, 250);
+            } else {
+                openApp(nextAppId);
+            }
+        }
+
+        function closeAllApps() {
+            const apps = document.querySelectorAll('.app-window');
+            apps.forEach(app => {
+                app.classList.add('pointer-events-none', 'translate-y-full', 'opacity-0');
+                app.classList.remove('translate-y-0', 'opacity-100');
+            });
+            currentOpenAppId = null;
+            stopCameraHardware();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('os-toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            // Trigger entry styling transition
+            toast.classList.remove('opacity-0', 'translate-y-12');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-12');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // System Help info guides
+        function showHelp(topic) {
+            let message = "Butuh bantuan?";
+            switch(topic) {
+                case 'peta-profesi':
+                    message = "Geser kartu profesi ke samping untuk melihat detail spesifik tools!";
+                    break;
+                case 'techpreneur':
+                    message = "Rancang ide agensi digital impian kamu dan simpan rancangannya!";
+                    break;
+                case 'branding':
+                    message = "Lengkapi form formula di bawah untuk merangkai bio LinkedIn yang menarik!";
+                    break;
+                case 'roadmap':
+                    message = "Centang target tahun pertama kamu di bawah untuk menaikkan persentase kesiapan industri!";
+                    break;
+                case 'ai-quests':
+                    message = "Selesaikan Quest mingguan yang disediakan untuk akselerasi belajar koding!";
+                    break;
+            }
+            showToast(message);
+        }
+
+        function updateAllStateUI() {
+            // Update username welcome
+            const finalUsername = systemState.username || "Digital Talent";
+            document.getElementById('welcome-username').textContent = finalUsername;
+            document.getElementById('id-card-name').textContent = finalUsername;
+            document.getElementById('avatar-display-name').textContent = finalUsername;
+
+            // Sync User Avatar frames
+            const avatarImgEls = ['header-avatar', 'avatar-preview-img', 'id-card-avatar'];
+            const avatarPlaceholders = ['header-avatar-placeholder', 'avatar-preview-placeholder', 'id-card-avatar-placeholder'];
+            const charFirst = finalUsername.charAt(0).toUpperCase();
+
+            avatarPlaceholders.forEach(elId => {
+                const el = document.getElementById(elId);
+                if (el) el.textContent = charFirst;
+            });
+
+            if (systemState.avatarUrl) {
+                avatarImgEls.forEach(elId => {
+                    const img = document.getElementById(elId);
+                    if (img) {
+                        img.src = systemState.avatarUrl;
+                        img.classList.remove('hidden');
+                    }
+                });
+                avatarPlaceholders.forEach(elId => {
+                    const el = document.getElementById(elId);
+                    if (el) el.classList.add('hidden');
+                });
+            } else {
+                avatarImgEls.forEach(elId => {
+                    const img = document.getElementById(elId);
+                    if (img) img.classList.add('hidden');
+                });
+                avatarPlaceholders.forEach(elId => {
+                    const el = document.getElementById(elId);
+                    if (el) el.classList.remove('hidden');
+                });
+            }
+
+            // Sync Startup Plan details
+            const startupNameInput = document.getElementById('startup-name');
+            const startupProblemText = document.getElementById('startup-problem');
+            const startupSolutionInput = document.getElementById('startup-solution');
+            const startupMonetizeSel = document.getElementById('startup-monetization');
+
+            if (startupNameInput && systemState.startup) {
+                startupNameInput.value = systemState.startup.name || "";
+                startupProblemText.value = systemState.startup.problem || "";
+                startupSolutionInput.value = systemState.startup.solution || "";
+                startupMonetizeSel.value = systemState.startup.monetization || "Layanan Jasa";
+                
+                document.getElementById('id-card-startup-name').textContent = systemState.startup.name || "-";
+            }
+
+            // Sync Personal Branding Form inputs
+            const bioName = document.getElementById('input-full-name');
+            const bioRole = document.getElementById('input-role');
+            const bioExpertise = document.getElementById('input-expertise');
+            const bioLearning = document.getElementById('input-learning');
+
+            if (bioName && systemState.bio) {
+                bioName.value = systemState.bio.fullName || "";
+                bioRole.value = systemState.bio.role || "";
+                bioExpertise.value = systemState.bio.expertise || "";
+                bioLearning.value = systemState.bio.learning || "";
+            }
+            updateBioPreview();
+
+            // Sync Timeline checklist states
+            const chkGit = document.getElementById('chk-github');
+            const chkIn = document.getElementById('chk-linkedin');
+            const chkPort = document.getElementById('chk-portfolio');
+
+            if (chkGit && systemState.roadmap) {
+                chkGit.checked = systemState.roadmap.github || false;
+                chkIn.checked = systemState.roadmap.linkedin || false;
+                chkPort.checked = systemState.roadmap.portfolio || false;
+            }
+            calculateRoadmapProgress();
+
+            // Sync Action Quests checklist visual locked indicators
+            syncQuestButtonStates();
+            syncTopDashboardProgress();
+        }
+
+        function initiateCameraHardware() {
+            const streamContainer = document.getElementById('camera-stream');
+            const fallbackContainer = document.getElementById('camera-fallback');
+
+            streamContainer.classList.remove('hidden');
+            fallbackContainer.classList.add('hidden');
+
+            navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: 'user',
+                    width: { ideal: 640 },
+                    height: { ideal: 640 }
+                }
+            })
+            .then(stream => {
+                streamContainer.srcObject = stream;
+                activeVideoTrack = stream.getTracks()[0];
+            })
+            .catch(err => {
+                console.warn("Camera hardware activation failed or blocked", err);
+                streamContainer.classList.add('hidden');
+                fallbackContainer.classList.remove('hidden');
+            });
+        }
+
+        function stopCameraHardware() {
+            if (activeVideoTrack) {
+                activeVideoTrack.stop();
+                activeVideoTrack = null;
+            }
+            const streamContainer = document.getElementById('camera-stream');
+            if (streamContainer) streamContainer.srcObject = null;
+        }
+
+        // Freeze capture picture action
+        function capturePhoto() {
+            const stream = document.getElementById('camera-stream');
+            const canvas = document.getElementById('camera-canvas');
+            if (!activeVideoTrack || stream.paused) return;
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = stream.videoWidth;
+            canvas.height = stream.videoHeight;
+            
+            ctx.drawImage(stream, 0, 0, canvas.width, canvas.height);
+            
+            try {
+                const base64Data = canvas.toDataURL('image/png');
+                systemState.avatarUrl = base64Data;
+                saveStateToCache();
+                
+                showToast("Foto profil baru kamu berhasil disimpan!");
+                closeApp('app-camera');
+            } catch(e) {
+                console.error("Failed to convert image to base64 stream", e);
+                showToast("Gagal menyimpan foto.");
+            }
+        }
+
+        // Local Upload Fallback
+        function handleFileAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                systemState.avatarUrl = e.target.result;
+                saveStateToCache();
+                showToast("Foto upload berhasil dipasang!");
+                closeApp('app-camera');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // System Preset Default
+        function applyPresetAvatar() {
+            systemState.avatarUrl = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=300";
+            saveStateToCache();
+            showToast("Memakai preset avatar default!");
+            closeApp('app-camera');
+        }
+
+        function saveStartupData(event) {
+            event.preventDefault();
+
+            systemState.startup = {
+                name: document.getElementById('startup-name').value,
+                problem: document.getElementById('startup-problem').value,
+                solution: document.getElementById('startup-solution').value,
+                monetization: document.getElementById('startup-monetization').value
+            };
+
+            // Force unlock Quest 3 if startup plan is saved
+            systemState.quests.q3 = true;
+
+            saveStateToCache();
+            showToast("Ide Micro-Startup berhasil disimpan!");
+        }
+
+        function updateBioPreview() {
+            const bioName = document.getElementById('input-full-name').value;
+            const bioRole = document.getElementById('input-role').value;
+            const bioExpertise = document.getElementById('input-expertise').value;
+            const bioLearning = document.getElementById('input-learning').value;
+
+            // Update local tracking variables in state
+            systemState.bio = {
+                fullName: bioName,
+                role: bioRole,
+                expertise: bioExpertise,
+                learning: bioLearning
+            };
+
+            // Sync general username update
+            if (bioName.trim().length > 0) {
+                systemState.username = bioName;
+            }
+
+            const previewEl = document.getElementById('generated-bio-text');
+            if (!previewEl) return;
+
+            if (bioRole || bioExpertise || bioLearning) {
+                const bioParts = [];
+                if (bioRole) bioParts.push(bioRole);
+                if (bioExpertise) bioParts.push(bioExpertise);
+                if (bioLearning) bioParts.push(`Building: ${bioLearning}`);
+
+                const compiledText = bioParts.join(' | ');
+                previewEl.textContent = compiledText;
+            } else {
+                previewEl.textContent = "Masukkan info di atas untuk merangkai Bio profesional pertama kamu...";
+            }
+        }
+
+        function copyGeneratedBio() {
+            const textToCopy = document.getElementById('generated-bio-text').textContent;
+            if (textToCopy.startsWith("Masukkan info")) {
+                showToast("Lengkapi form dahulu untuk membuat bio!");
+                return;
+            }
+
+            // Fallback clipboard command
+            const elTemp = document.createElement('textarea');
+            elTemp.value = textToCopy;
+            document.body.appendChild(elTemp);
+            elTemp.select();
+            document.execCommand('copy');
+            document.body.removeChild(elTemp);
+
+            // Force unlock Quest 2 if bio is completed and copied
+            systemState.quests.q2 = true;
+            saveStateToCache();
+
+            showToast("Bio berhasil disalin ke clipboard!");
+        }
+
+        function calculateRoadmapProgress() {
+            const chkGit = document.getElementById('chk-github');
+            const chkIn = document.getElementById('chk-linkedin');
+            const chkPort = document.getElementById('chk-portfolio');
+
+            if (!chkGit) return;
+
+            systemState.roadmap = {
+                github: chkGit.checked,
+                linkedin: chkIn.checked,
+                portfolio: chkPort.checked
+            };
+
+            // Calculate active elements
+            let activeCount = 0;
+            if (chkGit.checked) activeCount++;
+            if (chkIn.checked) activeCount++;
+            if (chkPort.checked) activeCount++;
+
+            const percentage = Math.round((activeCount / 3) * 100);
+
+            // Apply to local SVG circular gauge layout
+            const circle = document.getElementById('roadmap-circle-bar');
+            const radius = circle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            document.getElementById('roadmap-percent-label').textContent = `${percentage}%`;
+
+            // If GitHub is completed, auto unlock Quest 1
+            if (chkGit.checked) {
+                systemState.quests.q1 = true;
+            }
+
+            // Avoid infinite triggers by writing storage bypasses directly
+            localStorage.setItem('pplg_os_v1', JSON.stringify(systemState));
+            syncTopDashboardProgress();
+        }
+
+        const quizQuestions = [
+            {
+                text: "Apakah kamu tertantang memecahkan masalah logika matematika?",
+                icon: "fa-microchip",
+                color: "text-brandCyan",
+                bg: "bg-cyan-50"
+            },
+            {
+                text: "Apakah kamu menyukai estetika visual dan tata letak desain?",
+                icon: "fa-palette",
+                color: "text-brandPurple",
+                bg: "bg-purple-50"
+            },
+            {
+                text: "Apakah kamu suka menganalisis aturan main dan alur cerita gim?",
+                icon: "fa-gamepad",
+                color: "text-brandOrange",
+                bg: "bg-amber-50"
+            }
+        ];
+
+        function resetQuiz() {
+            selectedAnswers = [];
+            document.getElementById('quiz-question-card').classList.remove('hidden');
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            renderQuizStep();
+        }
+
+        function renderQuizStep() {
+            const currentStep = selectedAnswers.length;
+            const progress = ((currentStep) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+
+            if (currentStep < quizQuestions.length) {
+                const stepData = quizQuestions[currentStep];
+                
+                document.getElementById('quiz-question-number').textContent = `Pertanyaan ${currentStep + 1} dari ${quizQuestions.length}`;
+                document.getElementById('quiz-question-text').textContent = stepData.text;
+
+                const iconBox = document.getElementById('quiz-question-icon');
+                iconBox.className = `w-14 h-14 rounded-2xl ${stepData.bg} ${stepData.color} flex items-center justify-center text-2xl mx-auto mb-4`;
+                iconBox.innerHTML = `<i class="fas ${stepData.icon}"></i>`;
+            } else {
+                computeQuizResult();
+            }
+        }
+
+        function handleAnswer(choice) {
+            selectedAnswers.push(choice);
+            renderQuizStep();
+        }
+
+        function computeQuizResult() {
+            document.getElementById('quiz-question-card').classList.add('hidden');
+            document.getElementById('quiz-result-card').classList.remove('hidden');
+            document.getElementById('quiz-progress-bar').style.width = '100%';
+
+            const titleEl = document.getElementById('quiz-result-title');
+            const descEl = document.getElementById('quiz-result-desc');
+
+            // Logical matching based on answers grid
+            const q1 = selectedAnswers[0];
+            const q2 = selectedAnswers[1];
+            const q3 = selectedAnswers[2];
+
+            if (q1 && !q2 && !q3) {
+                titleEl.textContent = "Back-End & AI Specialist";
+                descEl.textContent = "Kamu memiliki bakat kuat dalam mengolah arsitektur logika, basis data, dan kecerdasan buatan. COre tools kamu adalah Python dan SQL.";
+                systemState.bio.expertise = "Back-End & AI Specialist";
+            } else if (q2 && !q1) {
+                titleEl.textContent = "UI/UX Designer";
+                descEl.textContent = "Estetika visual adalah kekuatanmu! Kamu mahir menata antarmuka yang ramah bagi pengguna di dalam aplikasi mobile maupun web.";
+                systemState.bio.expertise = "UI/UX Designer";
+            } else if (q3) {
+                titleEl.textContent = "Game Developer";
+                descEl.textContent = "Kamu mencintai mekanik, alur cerita interaktif, dan visualisasi gim digital. Unity & C# adalah jalur utama petualangan belajarmu.";
+                systemState.bio.expertise = "Game Developer";
+            } else {
+                titleEl.textContent = "Full-Stack Engineer";
+                descEl.textContent = "Kombinasi fleksibel! Kamu menyukai logika koding terstruktur sekaligus penataan visual fungsional.";
+                systemState.bio.expertise = "Full-Stack Engineer";
+            }
+
+            // Sync generated profile role directly to branding passport
+            document.getElementById('id-card-role-label').textContent = systemState.bio.expertise.toUpperCase();
+            
+            // Push state updates
+            saveStateToCache();
+        }
+
+        function toggleQuest(qNum) {
+            const key = `q${qNum}`;
+            systemState.quests[key] = !systemState.quests[key];
+            
+            saveStateToCache();
+            showToast(`Status Quest ${qNum} berhasil diubah!`);
+        }
+
+        function syncQuestButtonStates() {
+            for (let i = 1; i <= 3; i++) {
+                const key = `q${i}`;
+                const btn = document.getElementById(`btn-quest-${i}`);
+                const icon = document.getElementById(`quest-icon-${i}`);
+                if (!btn) continue;
+
+                if (systemState.quests[key]) {
+                    btn.textContent = "Selesai";
+                    btn.className = "px-3 py-1 bg-emerald-500 text-white text-[10px] font-bold rounded-lg shadow-sm";
+                    
+                    icon.className = "w-8 h-8 rounded-lg bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0";
+                    icon.innerHTML = `<i class="fas fa-check text-xs"></i>`;
+                } else {
+                    btn.textContent = "Selesaikan";
+                    btn.className = "px-3 py-1 bg-gradient-lavender text-white text-[10px] font-bold rounded-lg shadow-sm";
+                    
+                    icon.className = "w-8 h-8 rounded-lg bg-indigo-50 text-brandPurple flex items-center justify-center shrink-0";
+                    icon.innerHTML = `<i class="fas fa-lock text-xs"></i>`;
+                }
+            }
+        }
+
+        function syncTopDashboardProgress() {
+            let completedQuests = 0;
+            if (systemState.quests.q1) completedQuests++;
+            if (systemState.quests.q2) completedQuests++;
+            if (systemState.quests.q3) completedQuests++;
+
+            document.getElementById('completed-quest-count').textContent = completedQuests;
+            document.getElementById('id-card-quest-status').textContent = `${completedQuests} / 3 Selesai`;
+
+            const percentage = Math.round((completedQuests / 3) * 100);
+            document.getElementById('quest-progress-percentage').textContent = `${percentage}%`;
+        }
+
+        function renderNotes() {
+            const list = document.getElementById('notes-list');
+            if (!list) return;
+
+            if (systemState.notes.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">Belum ada ide yang dicatat. Mulai ketik ide agensimu!</p>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            systemState.notes.forEach((note, index) => {
+                const noteBox = document.createElement('div');
+                noteBox.className = "p-3 bg-white rounded-xl border border-slate-100 shadow-sm flex justify-between items-start";
+                noteBox.innerHTML = `
+                    <p class="text-[11px] text-slate-600 leading-normal flex-1 pr-4">${note}</p>
+                    <button onclick="deleteNote(${index})" class="text-rose-500 text-xs hover:text-rose-700">
+                        <i class="fas fa-trash-can"></i>
+                    </button>
+                `;
+                list.appendChild(noteBox);
+            });
+        }
+
+        function saveNote() {
+            const input = document.getElementById('note-input-field');
+            const noteText = input.value.trim();
+            if (!noteText) return;
+
+            systemState.notes.push(noteText);
+            input.value = '';
+            
+            saveStateToCache();
+            renderNotes();
+            showToast("Ide baru berhasil dicatat!");
+        }
+
+        function deleteNote(index) {
+            systemState.notes.splice(index, 1);
+            saveStateToCache();
+            renderNotes();
+            showToast("Ide dicoret.");
+        }
+
+        function clearNotes() {
+            systemState.notes = [];
+            saveStateToCache();
+            renderNotes();
+            showToast("Daftar ide dibersihkan.");
+        }
+    </script>
+
+</body>
+</html>
